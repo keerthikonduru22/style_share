@@ -45,6 +45,8 @@ const Navbar: React.FC = () => {
             <Link to="/profile" className="p-1 rounded-lg text-gray-600 hover:text-black hover:bg-gray-100">
               <User className="h-6 w-6" />
             </Link>
+            <Link to="/login" className="p-1 rounded-lg text-blue-600 hover:text-black hover:bg-blue-100">Login</Link>
+            <Link to="/signup" className="p-1 rounded-lg text-green-600 hover:text-black hover:bg-green-100">Sign Up</Link>
           </div>
 
           {/* Mobile menu button */}
@@ -106,6 +108,8 @@ const Navbar: React.FC = () => {
                 Profile
               </div>
             </Link>
+            <Link to="/login" className="block px-3 py-2 rounded-md text-base font-medium text-blue-600 hover:text-black hover:bg-blue-50">Login</Link>
+            <Link to="/signup" className="block px-3 py-2 rounded-md text-base font-medium text-green-600 hover:text-black hover:bg-green-50">Sign Up</Link>
           </div>
         </div>
       )}

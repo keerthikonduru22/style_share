@@ -62,22 +62,31 @@ const CreatePostForm: React.FC = () => {
     setAffiliateLinks(updatedLinks);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    
-    // Simulate API call
-    setTimeout(() => {
-      console.log({
-        image: selectedImage,
-        description,
-        brands: selectedBrands,
-        affiliateLinks
+    try {
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      const res = await fetch('http://localhost:4000/api/posts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userId: user._id,
+          image: selectedImage,
+          description,
+          brands: selectedBrands.map(b => b.name),
+          affiliateLinks
+        })
       });
-      setIsLoading(false);
-      // In a real app, we would navigate to the home page or post detail page
-      alert('Post created successfully!');
-    }, 1500);
+      if (res.ok) {
+        alert('Post created successfully!');
+      } else {
+        alert('Failed to create post');
+      }
+    } catch (err) {
+      alert('Server error');
+    }
+    setIsLoading(false);
   };
 
   return (

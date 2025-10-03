@@ -3,10 +3,12 @@ import HomePage from './pages/HomePage';
 import ProfilePage from './pages/ProfilePage';
 import PostDetailPage from './pages/PostDetailPage';
 import CreatePostPage from './pages/CreatePostPage';
+import LoginPage from './pages/LoginPage';
+import SignUpPage from './pages/SignUpPage';
 import { PostProvider } from './contexts/PostContext';
 
 function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'profile' | 'post' | 'create'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'profile' | 'post' | 'create' | 'login' | 'signup'>('home');
 
   // Simple client-side router
   const renderPage = () => {
@@ -19,6 +21,10 @@ function App() {
         return <PostDetailPage />;
       case 'create':
         return <CreatePostPage />;
+      case 'login':
+        return <LoginPage />;
+      case 'signup':
+        return <SignUpPage />;
       default:
         return <HomePage />;
     }
@@ -41,6 +47,12 @@ function App() {
       } else if (href === '/create') {
         e.preventDefault();
         setCurrentPage('create');
+      } else if (href === '/login') {
+        e.preventDefault();
+        setCurrentPage('login');
+      } else if (href === '/signup') {
+        e.preventDefault();
+        setCurrentPage('signup');
       } else if (href.startsWith('/post/')) {
         e.preventDefault();
         setCurrentPage('post');

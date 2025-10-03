@@ -1,23 +1,35 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from '../components/layout/Navbar';
 import ProfileHeader from '../components/user/ProfileHeader';
 import OutfitCard from '../components/outfit/OutfitCard';
 import CommissionStats from '../components/user/CommissionStats';
-import { users, getPostsWithUserData } from '../data/mockData';
 
 const ProfilePage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'posts' | 'saved' | 'stats'>('posts');
-  const user = users[0]; // Using the first user from our mock data
-  const posts = getPostsWithUserData().filter(post => post.userId === user.id);
-  const savedPosts = getPostsWithUserData().filter(post => post.saved);
+  const [user, setUser] = useState<any>(null);
+  const [posts, setPosts] = useState<any[]>([]);
+  const [savedPosts, setSavedPosts] = useState<any[]>([]);
+
+  useEffect(() => {
+    // Assume user ID is passed via query param or context after login
+    // For demo, get userId from localStorage (replace with context or prop in production)
+    const userData = JSON.parse(localStorage.getItem('user') || '{}');
+    if (userData._id) {
+      fetch(`http://localhost:4000/api/users/${userData._id}`)
+        .then(res => res.json())
+        .then(profile => setUser(profile));
+      fetch(`http://localhost:4000/api/posts?userId=${userData._id}`)
+        .then(res => res.json())
+        .then(data => setPosts(data));
+    }
+  }, []);
 
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
 
       <div className="container mx-auto px-4 py-6">
-        <ProfileHeader user={user} isCurrentUser={true} />
-        
+        {user && <ProfileHeader user={user} isCurrentUser={true} />}
         {/* Profile Tabs */}
         <div className="bg-white border border-gray-100 rounded-xl shadow-sm mb-6">
           <div className="flex border-b border-gray-100">

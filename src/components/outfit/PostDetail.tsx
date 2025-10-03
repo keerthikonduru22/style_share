@@ -30,12 +30,27 @@ const PostDetail: React.FC<PostDetailProps> = ({ post, comments }) => {
     setIsSaved(!isSaved);
   };
 
-  const handleComment = (e: React.FormEvent) => {
+  const handleComment = async (e: React.FormEvent) => {
     e.preventDefault();
     if (commentInput.trim()) {
-      // In a real app, we would add the comment to the database
-      console.log('New comment:', commentInput);
-      setCommentInput('');
+      try {
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        const res = await fetch(`http://localhost:4000/api/posts/${post._id}/comments`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            userId: user._id,
+            text: commentInput
+          })
+        });
+        if (res.ok) {
+          setCommentInput('');
+        } else {
+          alert('Failed to add comment');
+        }
+      } catch {
+        alert('Server error');
+      }
     }
   };
 
